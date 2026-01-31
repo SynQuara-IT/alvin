@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alvin Kong | The Infinite Athlete</title>
+    <!-- PyScript Assets -->
+    <link rel="stylesheet" href="https://pyscript.net" />
+    <script type="module" src="https://pyscript.net"></script>
+    <!-- Styles -->
+    <style>
+        /* BASE & THEME */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Roboto, sans-serif; }
+        :root { --accent: #38bdf8; --bg: #0f172a; --card: #1e293b; }
+        body { background-color: var(--bg); color: #f8fafc; line-height: 1.7; overflow-x: hidden; }
+        
+        /* NAVIGATION */
+        nav { background: #1e293b; padding: 1rem 5%; position: fixed; width: 100%; top: 0; z-index: 1000; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--accent); }
+        nav .logo { font-size: 1.5rem; font-weight: bold; color: var(--accent); }
+        nav ul { display: flex; list-style: none; }
+        nav ul li { margin-left: 20px; }
+        nav ul li a { color: white; text-decoration: none; font-weight: 500; transition: 0.3s; }
+        nav ul li a:hover { color: var(--accent); }
+
+        /* HERO */
+        .hero { height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; background: linear-gradient(rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.9)), url('https://images.unsplash.com'); background-size: cover; padding: 0 20px; }
+        .hero h1 { font-size: 4.5rem; color: var(--accent); text-shadow: 0 0 30px rgba(56, 189, 248, 0.4); margin-bottom: 10px; }
+        .hero p { font-size: 1.4rem; max-width: 800px; color: #cbd5e1; }
+
+        /* SECTIONS */
+        section { padding: 100px 10%; border-bottom: 1px solid #1e293b; }
+        h2 { font-size: 2.5rem; margin-bottom: 40px; text-align: center; color: var(--accent); text-transform: uppercase; }
+        .container { display: flex; flex-wrap: wrap; gap: 30px; justify-content: center; }
+
+        /* CARDS & BOXES */
+        .bio-card { background: var(--card); padding: 40px; border-radius: 20px; border-left: 6px solid var(--accent); flex: 1; min-width: 320px; box-shadow: 0 10px 25px rgba(0,0,0,0.3); }
+        .feature-box { background: #111827; border: 1px solid #334155; padding: 25px; border-radius: 12px; margin-bottom: 20px; transition: 0.3s; }
+        .feature-box:hover { border-color: var(--accent); transform: translateY(-5px); }
+        
+        /* SKILL BARS */
+        .skills-container { width: 100%; max-width: 900px; margin: 0 auto; }
+        .skill-bar { margin-bottom: 25px; }
+        .skill-name { display: flex; justify-content: space-between; margin-bottom: 8px; font-weight: bold; }
+        .bar-bg { background: #334155; height: 14px; border-radius: 20px; }
+        .bar-fill { background: var(--accent); height: 100%; border-radius: 20px; box-shadow: 0 0 15px var(--accent); transition: 1.5s ease-out; }
+
+        /* IMAGINATION / PRETENDING SECTION */
+        .pretending-lab { background: #020617; padding: 50px; border-radius: 25px; border: 2px dashed var(--accent); text-align: center; }
+        .input-group { margin: 20px 0; }
+        input[type="text"] { padding: 12px 20px; border-radius: 8px; border: 1px solid #334155; background: #1e293b; color: white; width: 60%; margin-right: 10px; }
+        button { padding: 12px 30px; background: var(--accent); color: #0f172a; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        button:hover { background: white; transform: scale(1.05); }
+
+        /* TIPS GRID */
+        .tips-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 40px; }
+        .tip-item { background: var(--card); padding: 25px; border-radius: 15px; position: relative; }
+        .tip-number { position: absolute; top: -15px; left: 20px; background: var(--accent); color: #0f172a; width: 35px; height: 35px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+
+        /* FOOTER */
+        footer { text-align: center; padding: 60px; background: #020617; color: #64748b; }
+        
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.8rem; }
+            input[type="text"] { width: 100%; margin-bottom: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">ALVIN.KONG(43)</div>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">The Man</a></li>
+            <li><a href="#pretend">Imagination</a></li>
+            <li><a href="#tips">Pro Tips</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero">
+        <h1>Alvin Kong</h1>
+        <p>43 Years of Mastery. Soccer Tactician. Trail Runner. Professional Imaginer.</p>
+        <div style="margin-top: 40px;">
+            <a href="#pretend" class="btn-main" style="text-decoration: none; background: var(--accent); color: #0f172a; padding: 15px 30px; border-radius: 8px; font-weight: bold;">Enter Alvin's World</a>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about">
+        <center><h2>The Journey</h2></center>
+        <div class="container">
+            <div class="bio-card">
+                <h3>Athletic Longevity</h3>
+                <p>Alvin doesn't believe in "slowing down." For over two decades, he has dominated local soccer pitches, using his 43 years of experience to out-think younger opponents. His secret? A combination of relentless trail running and high-altitude hiking.</p>
+            </div>
+            <div class="bio-card">
+                <h3>The Art of Pretending</h3>
+                <p>Beyond the physical, Alvin is a master of roleplay and creative "pretending." Whether he's imagining he's a professional scout during a match or a mountain explorer on a simple hike, this creative spark keeps his training sessions exciting and his mind sharp.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PERFORMANCE STATS -->
+    <section id="skills" style="background: #020617;">
+        <center><h2>Physical & Mental Attributes</h2></center>
+        <div class="skills-container">
+            <div class="skill-bar">
+                <div class="skill-name"><span>Soccer Field Vision</span><span>95%</span></div>
+                <div class="bar-bg"><div class="bar-fill" style="width: 95%;"></div></div>
+            </div>
+            <div class="skill-bar">
+                <div class="skill-name"><span>Hiking Stamina</span><span>90%</span></div>
+                <div class="bar-bg"><div class="bar-fill" style="width: 90%;"></div></div>
+            </div>
+            <div class="skill-bar">
+                <div class="skill-name"><span>Creative Imagination (Pretending)</span><span>100%</span></div>
+                <div class="bar-bg"><div class="bar-fill" style="width: 100%;"></div></div>
+            </div>
+            <div class="skill-bar">
+                <div class="skill-name"><span>Trail Running Pace</span><span>82%</span></div>
+                <div class="bar-bg"><div class="bar-fill" style="width: 82%;"></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRETENDING / PYSCRIPT SECTION -->
+    <section id="pretend">
+        <center><h2>Alvin's Imagination Lab</h2></center>
+        <div class="pretending-lab">
+            <p>Alvin loves pretending. Enter a scenario (e.g., "Soccer Final", "Everest", "Marathon") to see how Alvin's imagination handles it.</p>
+            
+            <div class="input-group">
+                <input type="text" id="scenario-input" placeholder="Type a scenario here...">
+                <button id="submit-btn" py-click="process_scenario">Activate Imagination</button>
+            </div>
+
+            <div id="output-area" style="margin-top: 30px; font-family: 'Courier New'; color: var(--accent); min-height: 50px;">
+                <!-- Result from PyScript will appear here -->
+                 Awaiting Scenario Input...
+            </div>
+        </div>
+    </section>
+
+    <!-- PRO TIPS SECTION -->
+    <section id="tips">
+        <center><h2>Athlete Tips for All Ages</h2></center>
+        <div class="tips-grid">
+            <div class="tip-item">
+                <div class="tip-number">1</div>
+                <h4>Dynamic Warmups</h4>
+                <p>Never start a soccer match cold. Spend 15 minutes on dynamic stretches to protect your joints—crucial at 43.</p>
+            </div>
+            <div class="tip-item">
+                <div class="tip-number">2</div>
+                <h4>Trail Focus</h4>
+                <p>When hiking technical terrain, look 3 steps ahead. This mental planning prevents ankle injuries and improves pace.</p>
+            </div>
+            <div class="tip-item">
+                <div class="tip-number">3</div>
+                <h4>Imagination Training</h4>
+                <p>Struggling with a run? Pretend you're a messenger delivering a vital secret. It sounds silly, but it boosts dopamine and endurance.</p>
+            </div>
+            <div class="tip-item">
+                <div class="tip-number">4</div>
+                <h4>Active Recovery</h4>
+                <p>The day after a big game, do a light 3km walk. Keeping the blood flowing is better than total rest.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOCCER QUIZ SECTION -->
+    <section id="quiz" style="background: #020617;">
+        <center><h2>The Tactical Quiz</h2></center>
+        <div class="container">
+            <div class="bio-card" style="text-align: center;">
+                <p>In a 4-3-3 formation, where does Alvin (The Veteran) provide the most value?</p>
+                <div style="margin-top: 20px;">
+                    <button onclick="alert('Correct! Midfield control is key at 43.')">Holding Midfield</button>
+                    <button onclick="alert('Too much running! Midfield is better for a vet.')">Winger</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Alvin Kong. Athlete. Dreamer. Legend.</p>
+        <p>Run far, hike high, and never stop pretending.</p>
+    </footer>
+
+    <!-- PYSCRIPT LOGIC -->
+    <script type="py">
+        from pyscript import display, document
+
+        def process_scenario(event):
+            user_input = document.getElementById("scenario-input").value.lower()
+            output = document.getElementById("output-area")
+            
+            if "soccer" in user_input:
+                result = "ALVIN LOG: I am now the Captain of the World Cup Finals. Score is 1-1. I can feel the grass. Focus is 100%."
+            elif "everest" in user_input or "hike" in user_input:
+                result = "ALVIN LOG: Oxygen is low. The summit is in sight. I am an 18th-century explorer discovering new lands."
+            elif "run" in user_input:
+                result = "ALVIN LOG: I am a futuristic android testing my battery limits on a 50km desert stretch."
+            else:
+                result = f"ALVIN LOG: Entering {user_input} mode. Imagination protocols engaged. Let's conquer it!"
+            
+            output.innerText = result
+    </script>
+
+</body>
+</html>
